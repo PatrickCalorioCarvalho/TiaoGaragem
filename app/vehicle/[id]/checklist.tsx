@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useContentLayout } from '../../../src/theme/useContentLayout';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Button } from '../../../src/components/Button';
 import { FormField } from '../../../src/components/FormField';
@@ -20,6 +21,7 @@ export default function ChecklistScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const layout = useContentLayout();
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
@@ -106,7 +108,7 @@ export default function ChecklistScreen() {
 
   return (
     <ScrollView
-      contentContainerStyle={[styles.container, { paddingBottom: insets.bottom + 32 }]}
+      contentContainerStyle={[styles.container, layout.padding, { paddingBottom: insets.bottom + 32 }]}
       keyboardShouldPersistTaps="handled"
     >
       <FormField label="Data do checklist" value={date} onChangeText={setDate} placeholder="dd/mm/aaaa" />

@@ -6,6 +6,7 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Card } from '../src/components/Card';
 import { StatusBadge } from '../src/components/StatusBadge';
 import { useTheme } from '../src/theme/ThemeContext';
+import { useContentLayout } from '../src/theme/useContentLayout';
 import type { ThemeColors } from '../src/theme/colors';
 import { isGoogleConfigured } from '../src/config/google';
 import { listVehicles } from '../src/db/vehicles';
@@ -39,6 +40,7 @@ interface VehicleSummary {
 export default function VehicleListScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const layout = useContentLayout();
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [summaries, setSummaries] = useState<VehicleSummary[] | null>(null);
@@ -132,7 +134,7 @@ export default function VehicleListScreen() {
           key="list"
           data={summaries}
           keyExtractor={(item) => item.vehicle.id}
-          contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 88 }]}
+          contentContainerStyle={[styles.list, layout.padding, { paddingBottom: insets.bottom + 88 }]}
           renderItem={({ item }) => (
             <Pressable onPress={() => router.push(`/vehicle/${item.vehicle.id}`)}>
               <Card style={styles.card}>
@@ -173,11 +175,11 @@ export default function VehicleListScreen() {
         />
       ) : (
         <FlatList
-          key="grid"
+          key={`grid-${layout.gridColumns}`}
           data={summaries}
-          numColumns={2}
+          numColumns={layout.gridColumns}
           keyExtractor={(item) => item.vehicle.id}
-          contentContainerStyle={[styles.grid, { paddingBottom: insets.bottom + 88 }]}
+          contentContainerStyle={[styles.grid, layout.padding, { paddingBottom: insets.bottom + 88 }]}
           columnWrapperStyle={styles.gridRow}
           renderItem={({ item }) => (
             <Pressable style={styles.gridCard} onPress={() => router.push(`/vehicle/${item.vehicle.id}`)}>
@@ -202,7 +204,7 @@ export default function VehicleListScreen() {
       )}
 
       <Link href="/vehicle/new" asChild>
-        <Pressable style={{ ...styles.fab, bottom: insets.bottom + 20 }}>
+        <Pressable style={{ ...styles.fab, bottom: insets.bottom + 20, right: insets.right + 20 }}>
           <MaterialCommunityIcons name="plus" size={28} color={colors.primaryText} />
         </Pressable>
       </Link>

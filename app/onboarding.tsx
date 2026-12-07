@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Button } from '../src/components/Button';
@@ -8,6 +8,7 @@ import { useGoogleSignIn } from '../src/auth/useGoogleSignIn';
 import { getBackupInfo, performRestore } from '../src/backup/backup';
 import { ONBOARDING_DONE_KEY, setMetadata } from '../src/db/metadata';
 import { useTheme } from '../src/theme/ThemeContext';
+import { useContentLayout } from '../src/theme/useContentLayout';
 import type { ThemeColors } from '../src/theme/colors';
 
 type Step = 'welcome' | 'checking' | 'backup-found' | 'no-backup' | 'restoring';
@@ -15,6 +16,7 @@ type Step = 'welcome' | 'checking' | 'backup-found' | 'no-backup' | 'restoring';
 export default function OnboardingScreen() {
   const router = useRouter();
   const { colors } = useTheme();
+  const layout = useContentLayout(20);
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [step, setStep] = useState<Step>('welcome');
   const [email, setEmail] = useState<string | null>(null);
@@ -54,7 +56,10 @@ export default function OnboardingScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={{ flex: 1, backgroundColor: colors.background }}
+      contentContainerStyle={[styles.container, layout.padding]}
+    >
       <View style={styles.hero}>
         <MaterialCommunityIcons name="car-wrench" size={56} color={colors.primary} />
         <Text style={styles.title}>Bem-vindo ao TiaoGaragem</Text>
@@ -113,7 +118,7 @@ export default function OnboardingScreen() {
       {(step === 'welcome' || step === 'no-backup') && (
         <Button label="Pular por agora" variant="secondary" onPress={finish} />
       )}
-    </View>
+    </ScrollView>
   );
 }
 
@@ -122,7 +127,8 @@ function createStyles(colors: ThemeColors) {
     container: {
       flex: 1,
       backgroundColor: colors.background,
-      padding: 20,
+      paddingVertical: 20,
+      flexGrow: 1,
       justifyContent: 'center',
       gap: 16,
     },

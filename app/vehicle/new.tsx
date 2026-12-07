@@ -10,6 +10,7 @@ import { PhotoField } from '../../src/components/PhotoField';
 import { UfPicker } from '../../src/components/UfPicker';
 import { VehicleTypePicker } from '../../src/components/VehicleTypePicker';
 import { useTheme } from '../../src/theme/ThemeContext';
+import { useContentLayout } from '../../src/theme/useContentLayout';
 import type { ThemeColors } from '../../src/theme/colors';
 import { vehicleTypeLabel } from '../../src/utils/labels';
 import { createVehicle } from '../../src/db/vehicles';
@@ -31,6 +32,7 @@ const GROUPS: { key: string; label: string; steps: Step[] }[] = [
 export default function NewVehicleScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const layout = useContentLayout(20);
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
@@ -187,7 +189,7 @@ export default function NewVehicleScreen() {
         ))}
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content, layout.padding]} keyboardShouldPersistTaps="handled">
         {step === 'type' && (
           <>
             <Text style={styles.title}>Que tipo de veículo é?</Text>

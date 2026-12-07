@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useContentLayout } from '../theme/useContentLayout';
 import { Button } from './Button';
 import { FormField } from './FormField';
 import { PhotoField } from './PhotoField';
@@ -19,6 +20,7 @@ interface VehicleFormProps {
 
 export function VehicleForm({ initial, submitLabel, onSubmit, onDelete }: VehicleFormProps) {
   const insets = useSafeAreaInsets();
+  const layout = useContentLayout(20);
   const [name, setName] = useState(initial?.name ?? '');
   const [type, setType] = useState<VehicleType>(initial?.type ?? 'car');
   const [plate, setPlate] = useState(initial?.plate ?? '');
@@ -85,7 +87,7 @@ export function VehicleForm({ initial, submitLabel, onSubmit, onDelete }: Vehicl
 
   return (
     <ScrollView
-      contentContainerStyle={[styles.container, { paddingBottom: insets.bottom + 32 }]}
+      contentContainerStyle={[styles.container, layout.padding, { paddingBottom: insets.bottom + 32 }]}
       keyboardShouldPersistTaps="handled"
     >
       <PhotoField label="Foto do veículo" uri={photoUri} onChange={setPhotoUri} />

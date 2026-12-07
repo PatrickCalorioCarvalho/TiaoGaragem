@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useContentLayout } from '../../../src/theme/useContentLayout';
 import { Link, Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Button } from '../../../src/components/Button';
@@ -41,6 +42,7 @@ export default function VehicleDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const layout = useContentLayout();
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
@@ -107,7 +109,7 @@ export default function VehicleDetailScreen() {
           ),
         }}
       />
-      <ScrollView contentContainerStyle={[styles.container, { paddingBottom: insets.bottom + 24 }]}>
+      <ScrollView contentContainerStyle={[styles.container, layout.padding, { paddingBottom: insets.bottom + 24 }]}>
         <Card style={styles.headerCard}>
           {vehicle.photoUri ? (
             <Image source={{ uri: vehicle.photoUri }} style={styles.heroPhoto} />

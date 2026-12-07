@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useContentLayout } from '../src/theme/useContentLayout';
 import { useFocusEffect } from 'expo-router';
 import { Button } from '../src/components/Button';
 import { Card } from '../src/components/Card';
@@ -15,11 +16,12 @@ import type { ThemeColors } from '../src/theme/colors';
 
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
+  const layout = useContentLayout();
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
   return (
-    <ScrollView contentContainerStyle={[styles.container, { paddingBottom: insets.bottom + 32 }]}>
+    <ScrollView contentContainerStyle={[styles.container, layout.padding, { paddingBottom: insets.bottom + 32 }]}>
       <ThemeCard />
       <ChecklistReminderCard />
       {isGoogleConfigured() ? (
